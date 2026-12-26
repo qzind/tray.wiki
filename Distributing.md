@@ -123,6 +123,33 @@ ant -Djlink.java.vendor=Eclipse makeself # Use Eclipse Adoptium
 ```
 (Note:  `jlink.java.gc` and/or `jlink.java.gc.version` may be needed for IBM Semeru)
 
+## Bundling a remote Java Runtime
+Liberica may offer patches that haven't yet landed on the mainline OpenJDK branch.  For access to these, a support contract with API access to BellSoft is required.
+
+1. To enable this, set the following private properties:
+
+   `../private/private.properties`
+   ```properties
+   # Obtain token from Support Guidelines / Partner API
+   jlink.api.token=*****
+   ```
+2. Set the following project properties:
+
+   `project.properties`
+   ```properties
+   # Match this exact to the build from https://bell-sw.com/support/
+   jlink.java.version=27.0.1.1+9
+   jlink.api.exact=true
+   ```
+
+3. Submit your build:
+
+   ```bash
+   # ant [-D<system.property>] [pkgbuild|nsis|makeself]
+   ant -Dtarget.arch=aarch64 pkgbuild
+   ```
+
+
 ## Bundling a local Java Runtime
 When testing a patched JDK, a one-off, local runtime is often needed.
 1. Download the custom runtime image (usually in `.zip` format)
